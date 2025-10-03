@@ -1,0 +1,35 @@
+ALGORITHM SumDistinct(A, n, B, m)
+    // A has length n, B has length m
+    DECLARE SumDistinct :=0
+    DECLARE found : BOOLEAN
+
+    // For each element in A, if it’s *not* in B
+    FOR i FROM 0 TO n−1 DO
+        found := FALSE
+        FOR j FROM 0 TO m−1 DO
+            IF A[i] = B[j] THEN
+                found := TRUE
+                BREAK
+            END_IF
+        END_FOR
+        IF NOT found THEN
+            SumDistinct :=SumDistinct+ A[i]
+        END_IF
+    END_FOR
+
+    // For each element in B, if it’s *not* in A
+    FOR j FROM 0 TO m−1 DO
+        found :=FALSE
+        FOR i FROM 0 TO n−1 DO
+            IF B[j] = A[i] THEN
+                found := TRUE
+                BREAK
+            END_IF
+        END_FOR
+        IF NOT found THEN
+          SumDistinct :=SumDistinct + B[j]
+        END_IF
+    END_FOR
+
+    RETURN SumDistinct
+END ALGORITHM

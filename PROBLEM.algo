@@ -1,0 +1,21 @@
+PROCEDURE dot_product(v1, v2, size, OUT ps)
+    // v1 and v2 are arrays of real, length = size
+  pas:=0
+    FOR i FROM 0 TO size−1 DO
+        pas:=pas + v1[i] * v2[i]
+    END_FOR
+END PROCEDURE
+
+
+ALGORITHM rocedure(v1_list, v2_list, size, n)
+    // v1_list and v2_list are 2D arrays
+    DECLARE pas REAL
+    FOR k FROM 0 TO n−1 DO
+        dot_product(v1_list[k], v2_list[k], size, pas)
+        IF pas 0 THEN
+            PRINT "Vector pair ", k, " are orthogonal."
+        ELSE
+            PRINT "Vector pair ", k, " are not orthogonal."
+        END_IF
+    END_FOR
+END ALGORITHM
